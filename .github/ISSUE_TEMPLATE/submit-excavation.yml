@@ -1,0 +1,46 @@
+name: Submit an excavation / sighting
+description: Propose an auditable excavation record, including uncertainties and next tests.
+title: 'Submit an excavation / sighting'
+body:
+  - type: markdown
+    attributes:
+      value: 'Provide evidence, not just a lead. Unknown dates and unperformed tests must be stated explicitly. A maintainer reviews this issue before appending a record. Never include secrets or private source material.'
+  - type: textarea
+    id: index
+    attributes:
+      label: Index metadata
+      description: 'date_added (YYYY-MM-DD), type (example, counterfactual, submission, rediscovery), title, note. For a correction, identify the superseded ID in note.'
+      value: |
+        date_added:
+        type: submission
+        title:
+        note:
+    validations:
+      required: true
+  - type: textarea
+    id: excavation
+    attributes:
+      label: Excavation record — all section 8 fields
+      description: 'Retain every key. Sources need reference, evidence and available_at. Status must be candidate, corroborated, validated, rediscovered, rejected or unresolved. Latency classes: archival, relational, inferential, contextual, representational. Describe unknowns rather than inventing a cutoff.'
+      render: yaml
+      value: |
+        lia_version: "0.1"
+        id: "lia-unique-stable-id"
+        claim: ""
+        corpus: ""
+        cutoff: ""
+        latency_class: ""
+        sources:
+          - reference: "https://"
+            evidence: ""
+            available_at: ""
+        inference: ""
+        alternatives: []
+        contradictory_evidence: []
+        novelty_check: ""
+        status: "candidate"
+        validation: ""
+        limitations: []
+        next_test: ""
+    validations:
+      required: true
