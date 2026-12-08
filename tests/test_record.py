@@ -54,6 +54,21 @@ class RecordTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             record.validate_entries(self.entries)
 
+    def test_practice_examples_carry_no_status(self):
+        practice = copy.deepcopy(self.entries[0])
+        practice.update(id='lia-practice-test-001', type='practice', status='')
+        record.validate_entries(self.entries + [practice])
+        for status in sorted(record.STATUSES) + ['proven', ' ']:
+            bad = dict(practice, status=status)
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                record.validate_entries(self.entries + [bad])
+        for kind in ['example', 'counterfactual', 'submission', 'rediscovery']:
+            bad = dict(practice, type=kind)
+            with self.subTest(type=kind), self.assertRaises(ValueError):
+                record.validate_entries(self.entries + [bad])
+        self.assertNotIn('', record.STATUSES)
+        self.assertEqual(record.STATUSES, {'candidate', 'corroborated', 'validated', 'rediscovered', 'rejected', 'unresolved'})
+
     def test_append_only(self):
         baseline = copy.deepcopy(self.entries)
         for key in record.FIELDS:

@@ -9,7 +9,7 @@ body:
     id: index
     attributes:
       label: Index metadata
-      description: 'date_added (YYYY-MM-DD), type (example, counterfactual, submission, rediscovery), title, note. For a correction, identify the superseded ID in note.'
+      description: 'date_added (YYYY-MM-DD), type (example, counterfactual, submission, rediscovery, practice), title, note. For a correction, identify the superseded ID in note.'
       value: |
         date_added:
         type: submission
@@ -21,7 +21,7 @@ body:
     id: excavation
     attributes:
       label: Excavation record — all section 8 fields
-      description: 'Retain every key. Sources need reference, evidence and available_at. Status must be candidate, corroborated, validated, rediscovered, rejected or unresolved. Latency classes: archival, relational, inferential, contextual, representational. Describe unknowns rather than inventing a cutoff.'
+      description: 'Retain every key. Sources need reference, evidence and available_at. Status must be candidate, corroborated, validated, rediscovered, rejected or unresolved; a practice example (no section 8 finding) leaves status empty. Latency classes: archival, relational, inferential, contextual, representational. Describe unknowns rather than inventing a cutoff.'
       render: yaml
       value: |
         lia_version: "0.1"

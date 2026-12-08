@@ -11,8 +11,11 @@ checksummed snapshot; it never fetches GitHub in the browser or during offline b
    Use a unique `lia-…` ID; use HTTP(S) source references. Dates/cutoffs that are
    unknown must be explicitly described as unknown. Distinguish a suggestion from
    a performed test, proof or novelty search.
-3. Types: `example`, `counterfactual`, `submission`, `rediscovery`. Statuses:
+3. Types: `example`, `counterfactual`, `submission`, `rediscovery`, `practice`. Statuses:
    `candidate`, `corroborated`, `validated`, `rediscovered`, `rejected`, `unresolved`.
+   A `practice` entry records LIA being practised (a tool, method or workflow) and
+   makes no section 8 finding: its `status` must be the empty string, and the record
+   page shows no status label for it. Every other type requires one of the statuses.
    Latency classes: `archival`, `relational`, `inferential`, `contextual`,
    `representational` (multiple classes separated by comma-space).
 4. Never edit, reorder or remove prior entries. Append a new ID and state
